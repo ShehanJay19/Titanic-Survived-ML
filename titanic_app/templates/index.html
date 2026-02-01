@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic Survival Prediction</title>
+     <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Titanic Survival Predictor</h1>
+    <form action="/predict" method="post">
+        Pclass: <input type="number" name="Pclass" value="3" min="1" max="3"><br>
+        Sex (0=male,1=female): <input type="number" name="Sex" value="0" min="0" max="1"><br>
+        Age: <input type="number" name="Age" value="30" step="0.1"><br>
+        SibSp: <input type="number" name="SibSp" value="0"><br>
+        Parch: <input type="number" name="Parch" value="0"><br>
+        Fare: <input type="number" name="Fare" value="10" step="0.01"><br>
+        <input type="submit" value="Predict">
+    </form>
+    {% if prediction %}
+        <h2>Prediction: {{ prediction }}</h2>
+    {% endif %}
+</body>
+</html>
